@@ -19,7 +19,7 @@ $menu->setSoloArchivos($aplicacion->puedeVerMenu($usuario) ? null : Aplicacion::
 $titulo = "Registro de riesgos";
 $archivo = "riesgos.php";
 $modulo = "oea";   // oea | ctpat: define el menú lateral y el selector de la barra superior
-$version = "20261245";
+$version = "20261246";
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -150,7 +150,19 @@ $version = "20261245";
               <div class="col-sm-2 form-group"><label for="incidentesInput">Incidentes <i class="fa fa-info-circle ar-info" data-toggle="tooltip" title="Número de veces que el evento ocurrió en los últimos 12 meses. Ayuda a justificar la probabilidad."></i></label><input type="number" min="0" id="incidentesInput" class="form-control" placeholder="0"></div>
             </div>
           </div>
-          <p class="text-muted">La evaluación (probabilidad, consecuencia y nivel) se registra aparte, desde el detalle del riesgo.</p>
+          <div id="anclaEvaluacionEdicion"></div>
+          <div class="ar-bloque" id="accionEdicionBloque" style="display:none">
+            <h4>Primera acción de tratamiento</h4>
+            <div class="ar-sub">Opcional. Se pueden agregar más después desde Acciones.</div>
+            <div class="form-group"><label for="descripcionAccionEdicion">Acción recomendada</label><textarea class="form-control" id="descripcionAccionEdicion" rows="2" placeholder="Ej. Instalar control de préstamo de llaves"></textarea></div>
+            <div class="row">
+              <div class="col-sm-4 form-group"><label for="responsableEdicion">Responsable</label><select class="form-control" id="responsableEdicion"></select></div>
+              <div class="col-sm-4 form-group"><label for="apoyoEdicion">Apoyo para la acción</label><select class="form-control" id="apoyoEdicion"></select></div>
+              <div class="col-sm-4 form-group"><label for="fechaAccionEdicion">Fecha compromiso</label><input type="date" class="form-control" id="fechaAccionEdicion"><small class="text-muted" id="fechaSugeridaEdicion"></small></div>
+            </div>
+            <div class="form-group" id="justificacionPlazoGrupoEdicion" style="display:none"><label for="justificacionPlazoEdicion">Justifica el plazo mayor al sugerido</label><textarea class="form-control" id="justificacionPlazoEdicion" rows="2" placeholder="Ej. La obra requiere presupuesto aprobado"></textarea></div>
+          </div>
+          <p class="text-muted" id="notaEvaluacionAparte">La evaluación (probabilidad, consecuencia y nivel) se registra aparte, desde el detalle del riesgo.</p>
         </form>
       </div>
       <div class="modal-footer">
