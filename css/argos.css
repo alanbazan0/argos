@@ -48,7 +48,13 @@ a.ar-mod:hover{color:var(--ar-ink);background:#fff;text-decoration:none}
 .ar-usuario .ar-nombre{white-space:nowrap}
 .ar-topbar-fin{flex-shrink:0}
 /* Con los íconos de los sistemas la barra se llena: en pantallas medianas se oculta el nombre y queda la foto (R-00208) */
-@media (max-width:1366px){.ar-usuario .ar-nombre{display:none}}
+@media (max-width:1599px){.ar-usuario .ar-nombre{display:none}}
+/* La empresa y «Ver como» ceden espacio (con puntos suspensivos) para que la foto, la campana y los íconos no se muevan */
+.ar-topbar>*{min-width:0}
+.ar-topbar-logo,.ar-topbar-toggle,.ar-modulos,.ar-topbar-fin{flex-shrink:0}
+.ar-vercomo{flex:0 1 auto;min-width:0}
+.ar-empresa{flex:0 1 auto;min-width:0}
+.ar-empresa span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .ar-avatar{position:relative;overflow:hidden;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--ar-ink);color:#fff;font-weight:700;font-size:11px;font-family:'Outfit',sans-serif;flex-shrink:0}
 .ar-avatar img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
 .ar-usuario .ar-salir{background:none;border:0;color:var(--ar-muted);font-size:12px}
