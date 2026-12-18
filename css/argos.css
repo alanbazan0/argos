@@ -37,7 +37,7 @@ a.ar-mod:hover{color:var(--ar-ink);background:#fff;text-decoration:none}
 .ar-topbar-fin{display:flex;align-items:center;gap:14px;margin-left:auto}
 /* Íconos de los demás sistemas (R-00208): como en SAHA, SIVAH y CAVI, a color con permiso y en gris sin permiso */
 .ar-sistemas,.ar-sistemas-movil{display:flex;align-items:center;gap:8px}
-.ar-sis img{width:30px;height:30px;border-radius:25%;display:block;box-sizing:border-box;border:1px solid var(--ar-bd);box-shadow:0 1px 2px rgba(7,26,64,.12)}
+.ar-sis img{width:30px;height:30px;border-radius:25%;display:block;box-sizing:border-box;border:1px solid #B4BFD2;box-shadow:0 1px 3px rgba(7,26,64,.22)}
 .ar-sis-off{filter:grayscale(1);cursor:default}
 .ar-sistemas-movil{display:none;padding:6px 16px 12px}
 .ar-modulos+.ar-topbar-fin{margin-left:0}
