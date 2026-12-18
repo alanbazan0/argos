@@ -118,6 +118,7 @@ class Menu
         if(is_object($real) && isset($real->tipoUsuarioId) && (int)$real->tipoUsuarioId === 1)
             $html .= "<div class='ar-vercomo' id='verComoCaja'></div>";
         $html .= "<div class='ar-topbar-fin'>";
+        $html .= $this->renderizarSistemas($usuario);
         $html .= "<button type='button' class='ar-campana' id='campanaBoton' title='Pendientes'><i class='fa fa-bell-o'></i><span class='ar-contador' id='campanaContador' style='display:none'>0</span></button>";
         // Foto de perfil como en las demás apps (handel_api/php/fotos); si no carga, se quedan las iniciales.
         $foto = "";
@@ -199,7 +200,34 @@ class Menu
             foreach($visibles as $item)
                 $html .= $this->renderizarOpcion($item[0], $item[1], $item[2], $item[1] == $activa);
         }
+        // En pantallas angostas los íconos de los demás sistemas no caben en la barra: se muestran al final del menú (R-00208)
+        $html .= "<div class='ar-seccion'>Sistemas</div>" . $this->renderizarSistemas($usuario, 'ar-sistemas-movil');
         echo $html;
+    }
+
+    /**
+     * Íconos de los demás sistemas de Handel (R-00208), como en la barra de SAHA, SIVAH y CAVI:
+     * a color y con enlace si el usuario tiene el permiso; en gris y sin enlace si no lo tiene.
+     */
+    public function renderizarSistemas($usuario, $clase = 'ar-sistemas')
+    {
+        $sistemas = array(
+            array('SAHA', 'permisoSAHA', 'https://saha.apps-handel.com/panel.php', 'img/logoSAHA.png'),
+            array('SIVAH', 'permisoSIVAH', 'https://sivah.apps-handel.com/menu.php', 'img/logoSIVAH.png'),
+            array('CAVI', 'permisoCAVI', 'https://cavi.apps-handel.com/panel.php', 'img/logoCAVI.png'),
+            array('10y7', 'permiso10y7', 'https://10y7.apps-handel.com/panel.php', 'img/logo10y7.png')
+        );
+        $html = "<div class='$clase'>";
+        foreach($sistemas as $s)
+        {
+            $permiso = isset($usuario->{$s[1]}) && (int)$usuario->{$s[1]} === 1;
+            $img = "<img src='" . $s[3] . "' alt='" . $s[0] . "'>";
+            if($permiso)
+                $html .= "<a class='ar-sis' href='" . $s[2] . "' title='" . $s[0] . "'>$img</a>";
+            else
+                $html .= "<span class='ar-sis ar-sis-off' title='" . $s[0] . " (sin acceso)'>$img</span>";
+        }
+        return $html . "</div>";
     }
 
     private function renderizarOpcion($titulo, $archivo, $icono, $activa)

@@ -21,7 +21,7 @@ $titulo = "Calibración";
 $archivo = "configuracion_calibracion.php";
 $pestana = "calibracion";
 $modulo = "oea";   // oea | ctpat: define el menú lateral y el selector de la barra superior
-$version = "20261243";
+$version = "20261247";
 ?>
 <!DOCTYPE html>
 <html lang="es">
