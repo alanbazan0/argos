@@ -211,19 +211,21 @@ class Menu
      */
     public function renderizarSistemas($usuario, $clase = 'ar-sistemas')
     {
+        // Mismo orden que la barra de SAHA (CAVI, 10y7, SIVAH, ..., Cloud); aquí en lugar de ARGOS va SAHA. Cloud Handel va sin permiso, como en SIVAH.
         $sistemas = array(
-            array('SAHA', 'permisoSAHA', 'https://saha.apps-handel.com/panel.php', 'img/logoSAHA.png'),
-            array('SIVAH', 'permisoSIVAH', 'https://sivah.apps-handel.com/menu.php', 'img/logoSIVAH.png'),
             array('CAVI', 'permisoCAVI', 'https://cavi.apps-handel.com/panel.php', 'img/logoCAVI.png'),
-            array('10y7', 'permiso10y7', 'https://10y7.apps-handel.com/panel.php', 'img/logo10y7.png')
+            array('10y7', 'permiso10y7', 'https://10y7.apps-handel.com/panel.php', 'img/logo10y7.png'),
+            array('SIVAH', 'permisoSIVAH', 'https://sivah.apps-handel.com/menu.php', 'img/logoSIVAH.png'),
+            array('SAHA', 'permisoSAHA', 'https://saha.apps-handel.com/panel.php', 'img/logoSAHA.png'),
+            array('Cloud Handel', null, 'https://cloud-handel.com/', 'img/logoCLOUD.png')
         );
         $html = "<div class='$clase'>";
         foreach($sistemas as $s)
         {
-            $permiso = isset($usuario->{$s[1]}) && (int)$usuario->{$s[1]} === 1;
+            $permiso = $s[1] === null || (isset($usuario->{$s[1]}) && (int)$usuario->{$s[1]} === 1);
             $img = "<img src='" . $s[3] . "' alt='" . $s[0] . "'>";
             if($permiso)
-                $html .= "<a class='ar-sis' href='" . $s[2] . "' title='" . $s[0] . "'>$img</a>";
+                $html .= "<a class='ar-sis' href='" . $s[2] . "' title='" . $s[0] . "'" . ($s[1] === null ? " target='_blank' rel='noopener'" : "") . ">$img</a>";
             else
                 $html .= "<span class='ar-sis ar-sis-off' title='" . $s[0] . " (sin acceso)'>$img</span>";
         }
